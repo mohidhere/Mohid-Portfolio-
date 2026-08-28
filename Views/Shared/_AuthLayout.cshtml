@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>@ViewData["Title"] - Mohid Admin</title>
+	<link rel="stylesheet" href="~/assets/vendor/bootstrap/css/bootstrap.min.css">
+	<link rel="stylesheet" href="~/assets/vendor/bootstrap-icons/bootstrap-icons.css">
+	<link rel="stylesheet" href="~/assets/css/main.css" asp-append-version="true">
+	<link rel="stylesheet" href="~/css/admin.css" asp-append-version="true">
+</head>
+<body class="auth-page">
+
+	<!-- Admin splash (standalone for login) -->
+	<div id="splash-admin" aria-hidden="false">
+		<div class="splash-inner" role="status" aria-label="Loading Admin">
+			<div class="splash-logo">Mohid Admin</div>
+			<div class="splash-sub">Admin Panel</div>
+			<div class="splash-progress" aria-hidden="true"><span class="splash-bar"></span></div>
+		</div>
+	</div>
+
+	<main class="main">
+		@RenderBody()
+	</main>
+
+	<script>
+		(function(){
+			var splash = document.getElementById('splash-admin');
+			if(!splash) return;
+			var bar = splash.querySelector('.splash-bar');
+			var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			if(bar && !reduce) setTimeout(function(){ try{ bar.style.width='70%'; }catch(e){} }, 60);
+			function hide(){ try{ splash.style.transition='opacity 250ms ease, visibility 250ms ease'; splash.style.opacity='0'; splash.style.visibility='hidden'; splash.style.pointerEvents='none'; splash.setAttribute('aria-hidden','true'); try{ document.body.style.overflow=''; }catch(e){} setTimeout(function(){ try{ splash.style.display='none'; }catch(e){} try{ if(splash && splash.parentNode) splash.parentNode.removeChild(splash);}catch(e){} },260);}catch(e){} }
+			function finish(){ if(bar && !reduce) try{ bar.style.width='100%'; }catch(e){}; setTimeout(hide,200); }
+			setTimeout(finish,800); setTimeout(function(){ hide(); },1500);
+		})();
+	</script>
+
+	<!-- Vendor JS Files (deferred) -->
+	<script src="~/assets/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+	<script src="~/assets/vendor/aos/aos.js" defer></script>
+	<script src="~/assets/vendor/typed.js/typed.umd.js" defer></script>
+	<script src="~/assets/js/main.js" defer></script>
+
+	@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

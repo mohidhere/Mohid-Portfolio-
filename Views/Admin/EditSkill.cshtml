@@ -1,0 +1,114 @@
+﻿@model MohidPortfolio.Models.Skill
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Edit Skill";
+}
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Edit Skill</h2>
+
+        <a asp-action="Skills"
+           class="btn btn-secondary">
+            Back to Skills
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <form asp-action="EditSkill"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input asp-for="Id" type="hidden" />
+
+                <div class="mb-3">
+
+                    <label asp-for="Name"
+                           class="form-label">
+                    </label>
+
+                    <input asp-for="Name"
+                           class="form-control"
+                           placeholder="Enter skill name" />
+
+                    <span asp-validation-for="Name"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="Percentage"
+                           class="form-label">
+                    </label>
+
+                    <input asp-for="Percentage"
+                           type="range"
+                           min="0"
+                           max="100"
+                           class="form-range"
+                           id="percentageRange" />
+
+                    <div class="mt-2">
+                        <strong id="percentageValue">
+                            @Model.Percentage%
+                        </strong>
+                    </div>
+
+                    <span asp-validation-for="Percentage"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <div class="d-flex gap-2">
+
+                    <button type="submit"
+                            class="btn btn-success">
+                        Update Skill
+                    </button>
+
+                    <a asp-action="Skills"
+                       class="btn btn-secondary">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+
+            const range =
+                document.getElementById("percentageRange");
+
+            const value =
+                document.getElementById("percentageValue");
+
+            if (range && value) {
+
+                range.addEventListener("input", function() {
+                    value.textContent = this.value + "%";
+                });
+
+            }
+
+        });
+    </script>
+}

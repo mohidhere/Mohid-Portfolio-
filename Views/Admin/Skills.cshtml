@@ -1,0 +1,95 @@
+﻿@model List<MohidPortfolio.Models.Skill>
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Skills";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>Skills</h2>
+
+    <a asp-action="AddSkill"
+       class="btn btn-primary">
+        + Add Skill
+    </a>
+
+</div>
+
+
+
+<table class="table table-bordered table-hover">
+
+    <thead class="table-dark">
+
+        <tr>
+
+            <th>ID</th>
+            <th>Skill</th>
+            <th>Percentage</th>
+            <th width="180">Action</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @if (Model.Any())
+        {
+            foreach (var item in Model)
+            {
+                <tr>
+
+                    <td>@item.Id</td>
+
+                    <td>@item.Name</td>
+
+                    <td>@item.Percentage %</td>
+
+                    <td>
+
+                        <a asp-action="EditSkill"
+                           asp-route-id="@item.Id"
+                           class="btn btn-warning btn-sm">
+
+                            Edit
+
+                        </a>
+
+                        <form asp-action="DeleteSkill"
+                              asp-route-id="@item.Id"
+                              method="post"
+                              class="d-inline"
+                              onsubmit="return confirm('Delete this skill?');">
+
+                            @Html.AntiForgeryToken()
+
+                            <button type="submit"
+                                    class="btn btn-danger btn-sm">
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+
+                <td colspan="4" class="text-center">
+
+                    No Skills Found.
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

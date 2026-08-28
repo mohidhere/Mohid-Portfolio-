@@ -1,0 +1,347 @@
+﻿@model MohidPortfolio.Models.ProjectViewModel
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Edit Project";
+}
+
+<h2 class="mb-4">Edit Project</h2>
+
+<form asp-action="EditProject"
+      asp-controller="Admin"
+      method="post"
+      enctype="multipart/form-data">
+
+    @Html.AntiForgeryToken()
+
+    <input asp-for="Id" type="hidden" />
+
+    <!-- Validation Summary -->
+
+    <div asp-validation-summary="All"
+         class="text-danger mb-3"></div>
+
+
+    <!-- Project Title -->
+
+    <div class="mb-3">
+
+        <label asp-for="Title"
+               class="form-label">
+            Project Title
+        </label>
+
+        <input asp-for="Title"
+               class="form-control" />
+
+        <span asp-validation-for="Title"
+              class="text-danger"></span>
+
+    </div>
+
+
+    <!-- Category -->
+
+    <div class="mb-3">
+
+        <label asp-for="Category"
+               class="form-label">
+            Category
+        </label>
+
+        <input asp-for="Category"
+               class="form-control" />
+
+        <span asp-validation-for="Category"
+              class="text-danger"></span>
+
+    </div>
+
+
+    <!-- Description -->
+
+    <div class="mb-3">
+
+        <label asp-for="Description"
+               class="form-label">
+            Description
+        </label>
+
+        <textarea asp-for="Description"
+                  class="form-control"
+                  rows="5"></textarea>
+
+        <span asp-validation-for="Description"
+              class="text-danger"></span>
+
+    </div>
+
+
+    <!-- Featured Project -->
+
+    <div class="form-check mb-3">
+
+        <input asp-for="IsFeatured"
+               class="form-check-input"
+               type="checkbox"
+               id="isFeatured" />
+
+        <label asp-for="IsFeatured"
+               class="form-check-label"
+               for="isFeatured">
+
+            ⭐ Featured Project
+
+        </label>
+
+        <span asp-validation-for="IsFeatured"
+              class="text-danger"></span>
+
+    </div>
+
+
+    <!-- Display Order -->
+
+    <div class="mb-3">
+
+        <label asp-for="DisplayOrder"
+               class="form-label">
+
+            Display Order
+
+        </label>
+
+        <input asp-for="DisplayOrder"
+               type="number"
+               class="form-control"
+               min="0"
+               placeholder="e.g. 1" />
+
+        <small class="text-muted">
+
+            Lower numbers appear first.
+
+        </small>
+
+        <span asp-validation-for="DisplayOrder"
+              class="text-danger"></span>
+
+    </div>
+
+
+    <!-- GitHub URL -->
+
+    <div class="mb-3">
+
+        <label asp-for="GithubUrl"
+               class="form-label">
+
+            GitHub URL
+
+        </label>
+
+        <input asp-for="GithubUrl"
+               class="form-control" />
+
+        <span asp-validation-for="GithubUrl"
+              class="text-danger"></span>
+
+    </div>
+
+
+    <!-- Live Demo URL -->
+
+    <div class="mb-3">
+
+        <label asp-for="LiveUrl"
+               class="form-label">
+
+            Live Demo URL
+
+        </label>
+
+        <input asp-for="LiveUrl"
+               class="form-control" />
+
+        <span asp-validation-for="LiveUrl"
+              class="text-danger"></span>
+
+    </div>
+
+
+    <!-- =========================
+         CURRENT IMAGES
+    ========================== -->
+    @if (ViewBag.Images != null)
+    {
+        var images =
+            ViewBag.Images
+            as IEnumerable<MohidPortfolio.Models.ProjectImage>;
+
+        if (images != null && images.Any())
+        {
+            <hr />
+
+            <h4 class="mb-3">
+                Current Images
+            </h4>
+
+            <div class="row">
+
+                @foreach (var image in images)
+                {
+                    <div class="col-md-3 mb-4">
+
+                        <div class="card h-100">
+
+                            <img src="@image.ImagePath"
+                                 class="card-img-top"
+                                 style="height:200px;object-fit:cover;"
+                                 alt="Project Image" />
+
+
+                            <div class="card-body text-center">
+
+                                <!-- Cover Status -->
+                                @if (image.IsCoverImage)
+                                {
+                                    <span class="badge bg-success d-block mb-2">
+
+                                        ⭐ Cover Image
+
+                                    </span>
+                                }
+                                else
+                                {
+                                    <button type="button"
+                                            class="btn btn-warning btn-sm w-100 mb-2"
+                                            onclick="document.getElementById('setCoverForm_@image.Id').submit();">
+
+                                        ⭐ Set as Cover
+
+                                    </button>
+                                }
+
+
+                                <!-- Delete Image -->
+
+                                <button type="button"
+                                        class="btn btn-danger btn-sm w-100"
+                                        onclick="if(confirm('Delete this image?')) { document.getElementById('deleteForm_@image.Id').submit(); }">
+
+                                    Delete
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                }
+
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info">
+
+                No project images available.
+
+            </div>
+        }
+    }
+
+
+    <!-- =========================
+         ADD MORE IMAGES
+    ========================== -->
+
+    <div class="mb-3">
+
+        <label asp-for="Images"
+               class="form-label">
+
+            Add More Images
+
+        </label>
+
+        <input asp-for="Images"
+               type="file"
+               class="form-control"
+               multiple
+               accept=".jpg,.jpeg,.png,.webp"
+               data-val="false" />
+
+        <small class="text-muted">
+
+            JPG, JPEG, PNG and WEBP only. Maximum 5 MB per image.
+
+        </small>
+
+        <span asp-validation-for="Images"
+              class="text-danger"></span>
+
+    </div>
+
+
+    <!-- Buttons -->
+
+    <button type="submit"
+            class="btn btn-success">
+
+        Update Project
+
+    </button>
+
+    <a asp-action="Projects"
+       asp-controller="Admin"
+       class="btn btn-secondary">
+
+        Cancel
+
+    </a>
+
+</form>
+
+
+@* Hidden forms for image actions: keep them outside the main EditProject form to avoid nested forms *@
+@if (ViewBag.Images != null)
+{
+    var images = ViewBag.Images as IEnumerable<MohidPortfolio.Models.ProjectImage>;
+
+    if (images != null)
+    {
+        foreach (var image in images)
+        {
+            <form id="setCoverForm_@image.Id"
+                  asp-action="SetCoverImage"
+                  asp-controller="Admin"
+                  asp-route-id="@image.Id"
+                  method="post"
+                  style="display:none;">
+
+                @Html.AntiForgeryToken()
+
+            </form>
+
+            <form id="deleteForm_@image.Id"
+                  asp-action="DeleteImage"
+                  asp-controller="Admin"
+                  asp-route-id="@image.Id"
+                  method="post"
+                  style="display:none;">
+
+                @Html.AntiForgeryToken()
+
+            </form>
+        }
+    }
+}
+
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+}

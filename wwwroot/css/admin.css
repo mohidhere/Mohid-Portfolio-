@@ -1,0 +1,773 @@
+﻿/* =========================================
+   GLOBAL RESET
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+/* Splash styles (admin) - lightweight and consistent with public styles */
+#splash-admin {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.65), rgba(0,0,0,0.5));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  opacity: 1;
+  transition: opacity 300ms ease;
+}
+.splash-inner { text-align:center; color: #fff; max-width:360px; width:90%; }
+.splash-logo { font-size:28px; font-weight:700; margin-bottom:6px; }
+.splash-sub { font-size:13px; color: rgba(255,255,255,0.9); margin-bottom:12px; }
+.splash-progress { width:100%; height:6px; background: rgba(255,255,255,0.12); border-radius:999px; overflow:hidden; }
+.splash-bar { display:block; height:100%; width:0%; background: linear-gradient(90deg,#0d6efd,#46a0ff); transition: width 700ms cubic-bezier(.2,.9,.2,1); }
+@media (prefers-reduced-motion: reduce) { .splash-bar { transition: none; } }
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #f5f6fa;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+    max-width: 100%;
+}
+
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.admin-sidebar {
+    width: 260px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: #212529;
+    padding: 20px 15px;
+    z-index: 1050;
+    overflow-y: auto;
+    overflow-x: hidden;
+    transition: transform 0.3s ease;
+}
+
+.admin-brand {
+    display: block;
+    color: #fff;
+    font-size: 22px;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 10px 15px 25px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+    .admin-brand:hover {
+        color: #fff;
+    }
+
+
+/* =========================================
+   SIDEBAR MENU
+========================================= */
+
+.admin-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+    .admin-menu li {
+        margin-bottom: 6px;
+    }
+
+    .admin-menu a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        padding: 12px 15px;
+        color: #adb5bd;
+        text-decoration: none;
+        border-radius: 8px;
+        white-space: nowrap;
+        transition: .2s ease;
+    }
+
+        .admin-menu a:hover {
+            background: #343a40;
+            color: #fff;
+        }
+
+        .admin-menu a.active {
+            background: #0d6efd;
+            color: #fff;
+        }
+
+
+/* =========================================
+   LOGOUT
+========================================= */
+
+.logout-btn {
+    margin-top: 30px;
+}
+
+
+/* =========================================
+   MAIN
+========================================= */
+
+.admin-main {
+    width: calc(100% - 260px);
+    min-height: 100vh;
+    margin-left: 260px;
+    min-width: 0;
+}
+
+
+/* =========================================
+   TOPBAR
+========================================= */
+
+.admin-topbar {
+    width: 100%;
+    min-height: 70px;
+    padding: 15px 30px;
+    background: #fff;
+    border-bottom: 1px solid #dee2e6;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+    .admin-topbar h5 {
+        margin: 0;
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.admin-content {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 30px;
+    overflow-x: hidden;
+}
+
+
+/* =========================================
+   MOBILE TOGGLE
+========================================= */
+
+.sidebar-toggle {
+    display: none;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 8px;
+    background: #212529;
+    color: #fff;
+    font-size: 22px;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+    .sidebar-toggle:hover {
+        background: #343a40;
+    }
+
+
+/* =========================================
+   OVERLAY
+========================================= */
+
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,.45);
+    z-index: 1040;
+}
+
+    .sidebar-overlay.show {
+        display: block;
+    }
+
+
+/* =========================================
+   CARDS
+========================================= */
+
+.admin-content .card {
+    max-width: 100%;
+    overflow: hidden;
+}
+
+
+/* =========================================
+   FORMS
+========================================= */
+
+.admin-content .form-control,
+.admin-content .form-select,
+.admin-content textarea {
+    width: 100%;
+    max-width: 100%;
+}
+
+
+/* =========================================
+   TABLE - DESKTOP
+========================================= */
+
+.admin-content .table {
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 0;
+    table-layout: fixed;
+}
+
+    .admin-content .table th,
+    .admin-content .table td {
+        vertical-align: middle;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    .admin-content .table img {
+        max-width: 100%;
+        height: auto;
+        object-fit: cover;
+    }
+
+
+    /* =========================================
+   TABLE LINKS
+========================================= */
+
+    .admin-content .table a {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+
+    /* =========================================
+   TABLE BUTTONS
+========================================= */
+
+    .admin-content .table .btn {
+        white-space: nowrap;
+        margin: 2px;
+    }
+
+
+/* =========================================
+   BOOTSTRAP ROW FIX
+========================================= */
+
+.admin-content .row {
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+    .admin-content .row > * {
+        max-width: 100%;
+    }
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 992px) {
+
+    .admin-sidebar {
+        width: 230px;
+    }
+
+    .admin-main {
+        width: calc(100% - 230px);
+        margin-left: 230px;
+    }
+
+    .admin-content {
+        padding: 25px;
+    }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+    /* SIDEBAR */
+
+    .admin-sidebar {
+        width: 270px;
+        max-width: 85vw;
+        transform: translateX(-100%);
+        box-shadow: 5px 0 20px rgba(0,0,0,.25);
+    }
+
+        .admin-sidebar.show {
+            transform: translateX(0);
+        }
+
+
+    /* MAIN */
+
+    .admin-main {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        min-width: 0;
+    }
+
+
+    /* TOPBAR */
+
+    .admin-topbar {
+        width: 100%;
+        min-height: 62px;
+        padding: 10px 15px;
+    }
+
+        .admin-topbar h5 {
+            font-size: 17px;
+            max-width: 65vw;
+        }
+
+        .admin-topbar > span {
+            display: none;
+        }
+
+
+    /* HAMBURGER */
+
+    .sidebar-toggle {
+        display: inline-flex;
+    }
+
+
+    /* CONTENT */
+
+    .admin-content {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0;
+        padding: 18px 12px;
+        overflow-x: hidden;
+    }
+
+
+        /* =====================================
+       IMPORTANT:
+       KEEP TABLE AS TABLE
+       DON'T TURN IT INTO CARDS
+    ===================================== */
+
+        .admin-content .table {
+            display: table !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            table-layout: fixed !important;
+            font-size: 12px;
+            margin: 0;
+        }
+
+            .admin-content .table thead {
+                display: table-header-group !important;
+            }
+
+            .admin-content .table tbody {
+                display: table-row-group !important;
+            }
+
+            .admin-content .table tr {
+                display: table-row !important;
+            }
+
+            .admin-content .table th,
+            .admin-content .table td {
+                display: table-cell !important;
+                width: auto;
+                min-width: 0;
+                max-width: none;
+                padding: 7px 5px;
+                vertical-align: middle;
+                overflow-wrap: anywhere;
+                word-break: break-word;
+            }
+
+
+                /* =====================================
+       PROJECT TABLE
+       (9 real columns: ID, Order, Featured, Cover,
+       Title, Category, GitHub, Live Demo, Action —
+       see Views/Admin/Projects.cshtml. Scoped to
+       .project-table specifically so these widths
+       can't leak onto the Education/Experience/
+       Messages/Skills tables, which have a different
+       number of columns and previously inherited
+       these same rules unintentionally.)
+    ===================================== */
+
+                .admin-content .table.project-table th:nth-child(1),
+                .admin-content .table.project-table td:nth-child(1) {
+                    width: 5%;
+                }
+
+                .admin-content .table.project-table th:nth-child(2),
+                .admin-content .table.project-table td:nth-child(2) {
+                    width: 7%;
+                }
+
+                .admin-content .table.project-table th:nth-child(3),
+                .admin-content .table.project-table td:nth-child(3) {
+                    width: 10%;
+                }
+
+                .admin-content .table.project-table th:nth-child(4),
+                .admin-content .table.project-table td:nth-child(4) {
+                    width: 12%;
+                }
+
+                .admin-content .table.project-table th:nth-child(5),
+                .admin-content .table.project-table td:nth-child(5) {
+                    width: 13%;
+                }
+
+                .admin-content .table.project-table th:nth-child(6),
+                .admin-content .table.project-table td:nth-child(6) {
+                    width: 10%;
+                }
+
+                .admin-content .table.project-table th:nth-child(7),
+                .admin-content .table.project-table td:nth-child(7) {
+                    width: 12%;
+                }
+
+                .admin-content .table.project-table th:nth-child(8),
+                .admin-content .table.project-table td:nth-child(8) {
+                    width: 12%;
+                }
+
+                .admin-content .table.project-table th:nth-child(9),
+                .admin-content .table.project-table td:nth-child(9) {
+                    width: 19%;
+                }
+
+
+            /* =====================================
+       TABLE IMAGES
+    ===================================== */
+
+            .admin-content .table img {
+                width: 45px !important;
+                height: 45px !important;
+                max-width: 45px !important;
+                object-fit: cover;
+                border-radius: 6px;
+            }
+
+
+            /* =====================================
+       TABLE BUTTONS
+    ===================================== */
+
+            .admin-content .table .btn {
+                font-size: 10px;
+                padding: 4px 5px;
+                margin: 1px;
+                white-space: normal;
+                line-height: 1.2;
+            }
+
+
+            /* =====================================
+       ACTION FORM
+    ===================================== */
+
+            .admin-content .table form {
+                display: inline;
+                margin: 0;
+                padding: 0;
+            }
+
+
+        /* =====================================
+       PAGE HEADINGS
+    ===================================== */
+
+        .admin-content h1 {
+            font-size: 26px;
+        }
+
+        .admin-content h2 {
+            font-size: 24px;
+        }
+
+        .admin-content h3 {
+            font-size: 21px;
+        }
+
+
+        /* =====================================
+       TOP ACTION BUTTON
+    ===================================== */
+
+        .admin-content > .d-flex {
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+    .admin-content {
+        padding: 15px 8px;
+    }
+
+    .admin-topbar {
+        padding: 10px;
+    }
+
+        .admin-topbar h5 {
+            font-size: 16px;
+        }
+
+
+    /* Smaller table */
+
+    .admin-content .table {
+        font-size: 10px;
+    }
+
+        .admin-content .table th,
+        .admin-content .table td {
+            padding: 5px 3px;
+        }
+
+
+        /* Smaller image */
+
+        .admin-content .table img {
+            width: 38px !important;
+            height: 42px !important;
+            max-width: 38px !important;
+        }
+
+
+        /* Smaller buttons */
+
+        .admin-content .table .btn {
+            font-size: 9px;
+            padding: 3px 4px;
+        }
+
+
+    /* Project heading */
+
+    .admin-content h2 {
+        font-size: 22px;
+    }
+
+
+    /* Add button */
+
+    .admin-content > .d-flex .btn {
+        font-size: 12px;
+        padding: 7px 9px;
+    }
+}
+
+
+/* =========================================
+   VERY SMALL PHONE
+========================================= */
+
+@media (max-width: 360px) {
+
+    .admin-content {
+        padding-left: 5px;
+        padding-right: 5px;
+    }
+
+        .admin-content .table {
+            font-size: 9px;
+        }
+
+            .admin-content .table th,
+            .admin-content .table td {
+                padding: 4px 2px;
+            }
+
+            .admin-content .table img {
+                width: 32px !important;
+                height: 38px !important;
+                max-width: 32px !important;
+            }
+
+            .admin-content .table .btn {
+                font-size: 8px;
+                padding: 3px;
+            }
+}
+
+
+/* =========================================
+   PREVENT BOOTSTRAP CONTAINER OVERFLOW
+========================================= */
+
+@media (max-width: 768px) {
+
+    .admin-content .container,
+    .admin-content .container-fluid {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+}
+
+
+/* =========================================
+   ADMIN LOGIN — THEME ISOLATION
+   ========================================================
+   The Admin Login page (_AuthLayout) loads the public site's
+   main.css/main.js so the header/footer partials it shares
+   with the public site keep working. That means it also
+   picks up whatever "dark-mode" / "light-mode" class the
+   visitor's browser last saved for the PUBLIC site.
+
+   Only the .form-control dark-mode rules in main.css account
+   for that; the surrounding Bootstrap .card, headings, and
+   labels do not, so a saved dark-mode preference leaves the
+   login card's text set to a light color while the card
+   itself stays white (and the input boxes flip to a near-
+   black background) — unreadable either way.
+
+   These rules make the Admin Login page's own inputs/card
+   explicit and independent of the public site's theme, in
+   every combination (no theme class yet, light-mode,
+   dark-mode). Scoped to .auth-page only — no other admin
+   page uses this layout or class.
+========================================= */
+
+body.auth-page,
+body.auth-page.dark-mode,
+body.auth-page.light-mode {
+    background: #f5f6fa !important;
+    color: #212529 !important;
+}
+
+.auth-page .card {
+    background: #ffffff !important;
+    color: #212529 !important;
+    border-color: rgba(0, 0, 0, .125) !important;
+}
+
+.auth-page .card-header {
+    background: transparent !important;
+    color: #212529 !important;
+    border-color: rgba(0, 0, 0, .125) !important;
+}
+
+.auth-page .card-header h3,
+.auth-page .form-label {
+    color: #212529 !important;
+}
+
+/* NOTE: .dark-mode / .light-mode are classes on the SAME <body>
+   element as .auth-page (e.g. <body class="auth-page dark-mode">) —
+   not a separate ancestor. They must be compounded directly onto
+   "body.auth-page" (no space) so the selector actually matches;
+   "body.dark-mode .auth-page" (with a space) looks for .auth-page
+   as a *descendant* of a body.dark-mode element, which can never
+   exist here and silently matches nothing. */
+
+body.auth-page .form-control,
+body.auth-page.dark-mode .form-control,
+body.auth-page.light-mode .form-control {
+    background: #ffffff !important;
+    color: #212529 !important;
+    border: 1px solid #ced4da !important;
+}
+
+    body.auth-page .form-control::placeholder,
+    body.auth-page.dark-mode .form-control::placeholder,
+    body.auth-page.light-mode .form-control::placeholder {
+        color: #6c757d !important;
+        opacity: 1 !important;
+    }
+
+    body.auth-page .form-control:focus,
+    body.auth-page.dark-mode .form-control:focus,
+    body.auth-page.light-mode .form-control:focus {
+        background: #ffffff !important;
+        color: #212529 !important;
+        border-color: #86b7fe !important;
+        box-shadow: 0 0 0 .25rem rgba(13, 110, 253, .25) !important;
+    }
+
+body.auth-page.dark-mode input:-webkit-autofill,
+body.auth-page.light-mode input:-webkit-autofill {
+    -webkit-text-fill-color: #212529 !important;
+    -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+}
+
+.auth-page .btn-primary {
+    background: #0d6efd !important;
+    border-color: #0d6efd !important;
+    color: #ffffff !important;
+}
+
+    .auth-page .btn-primary:hover,
+    .auth-page .btn-primary:focus {
+        background: #0b5ed7 !important;
+        border-color: #0a58ca !important;
+        color: #ffffff !important;
+    }

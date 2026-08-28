@@ -1,0 +1,212 @@
+﻿@using System.Linq
+@model List<MohidPortfolio.Models.ContactMessage>
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Contact Messages";
+}
+
+<style>
+    .message-unread {
+        background-color: rgba(13, 110, 253, 0.06);
+    }
+
+    .message-unread:hover {
+        background-color: rgba(13, 110, 253, 0.1);
+    }
+</style>
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">Contact Messages</h2>
+
+    <table class="table table-bordered table-hover">
+
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Status</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Subject</th>
+                <th>Message</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @if (Model != null && Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <tr class="@(!item.IsRead ? "message-unread" : "")">
+                        <td>@item.Id</td>
+
+                        <td>
+                            @if (!item.IsRead)
+                            {
+                                <span class="badge bg-primary">Unread</span>
+                            }
+                            else if (item.IsReplied)
+                            {
+                                <span class="badge bg-success">Replied</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Read</span>
+                            }
+                        </td>
+
+                        <td>@item.Name</td>
+                        <td>@item.Email</td>
+                        <td>@item.Subject</td>
+                        <td>@item.Message</td>
+
+                        <td>
+                            <div class="d-flex flex-wrap gap-1">
+
+                                @if (!item.IsRead)
+                                {
+                                    <form asp-action="MarkMessageAsRead"
+                                          asp-controller="Admin"
+                                          asp-route-id="@item.Id"
+                                          method="post">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <button type="submit"
+                                                class="btn btn-primary btn-sm">
+                                            Read
+                                        </button>
+
+                                    </form>
+                                }
+
+                                <form asp-action="MarkMessageAsReplied"
+                                      asp-controller="Admin"
+                                      asp-route-id="@item.Id"
+                                      method="post">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <button type="submit"
+                                            class="btn btn-outline-primary btn-sm">
+                                        Reply
+                                    </button>
+
+                                </form>
+
+                                <form asp-action="Delete"
+                                      asp-controller="Admin"
+                                      asp-route-id="@item.Id"
+                                      method="post"
+                                      onsubmit="return confirm('Are you sure you want to delete this message?');">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <button type="submit"
+                                            class="btn btn-danger btn-sm">
+                                        Delete
+                                    </button>
+
+                                </form>
+
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="7" class="text-center">
+                        No contact messages found.
+                    </td>
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>
+
+@{
+    var gmailComposeUrl = TempData["GmailComposeUrl"] as string;
+}
+
+@if (!string.IsNullOrEmpty(gmailComposeUrl))
+{
+    <!-- Manual fallback link, hidden unless the automatic popup below gets
+         blocked by the browser. The Replied status is already saved
+         regardless of whether this ever becomes visible or gets clicked. -->
+    <div id="gmail-fallback-alert"
+         class="alert alert-info alert-dismissible fade show d-none"
+         role="alert">
+
+        Your browser blocked the automatic Gmail compose window.
+        <a href="@gmailComposeUrl" target="_blank" rel="noopener noreferrer">
+            Click here to open Gmail
+        </a>.
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Close">
+        </button>
+
+    </div>
+
+    <script>
+        // The "Replied" status was already saved to the database on the
+        // server (source of truth) before this ever runs — the DB write
+        // does not depend on anything below.
+        //
+        // This only opens a Gmail compose window for the actual sender.
+        // Unlike a "mailto:" navigation, opening an https:// URL with
+        // window.open() does not block script execution on this page, so
+        // it can't wedge the splash screen the way the previous mailto
+        // approach did. It's still deferred to the page's 'load' event so
+        // it only ever runs once the admin layout (and its splash-hide
+        // script) has fully initialized.
+        window.addEventListener('load', function () {
+            var fallback = document.getElementById('gmail-fallback-alert');
+
+            try {
+                var gmailWindow = window.open(
+                    "@Html.Raw(gmailComposeUrl)",
+                    '_blank',
+                    'noopener,noreferrer'
+                );
+
+                // Browsers commonly block window.open() calls that aren't
+                // tied to a direct, synchronous user click. Because this
+                // fires after a full page redirect (Reply -> POST ->
+                // redirect -> GET -> load event), the original click's
+                // "user gesture" no longer carries over in most browsers,
+                // so this popup CAN be silently blocked. There is no
+                // reliable way for page JavaScript to force it open in
+                // that case — the manual fallback link above is the
+                // honest, working alternative.
+                var blocked =
+                    !gmailWindow ||
+                    gmailWindow.closed ||
+                    typeof gmailWindow.closed === 'undefined';
+
+                if (blocked && fallback) {
+                    fallback.classList.remove('d-none');
+                }
+            } catch (e) {
+                // Popup blocked, third-party restrictions, etc. The
+                // Replied state is already saved, so the admin page keeps
+                // working regardless — just surface the manual link.
+                if (fallback) {
+                    fallback.classList.remove('d-none');
+                }
+
+                console.warn('Could not open Gmail compose window:', e);
+            }
+        });
+    </script>
+}

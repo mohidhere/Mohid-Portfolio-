@@ -1,0 +1,182 @@
+﻿@model MohidPortfolio.Models.DashboardViewModel
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>Dashboard</h2>
+
+    <div class="btn-group">
+        <a asp-action="AddProject" class="btn btn-primary">+ Add Project</a>
+        <a asp-action="Projects" class="btn btn-outline-primary">Manage Projects</a>
+    </div>
+
+</div>
+
+<div class="row mb-4">
+
+    <div class="col-md-3 mb-3">
+        <div class="card border-primary shadow">
+            <div class="card-body text-center">
+                <h6>Total Messages</h6>
+                <h3>@Model.TotalMessages</h3>
+                <small class="text-muted">@Model.UnreadMessages unread</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card border-success shadow">
+            <div class="card-body text-center">
+                <h6>Total Projects</h6>
+                <h3>@Model.TotalProjects</h3>
+                <small class="text-muted">@Model.FeaturedProjects featured</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-2 mb-3">
+        <div class="card border-warning shadow">
+            <div class="card-body text-center">
+                <h6>Total Skills</h6>
+                <h3>@Model.TotalSkills</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-2 mb-3">
+        <div class="card border-info shadow">
+            <div class="card-body text-center">
+                <h6>Experiences</h6>
+                <h3>@Model.TotalExperiences</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-2 mb-3">
+        <div class="card border-secondary shadow">
+            <div class="card-body text-center">
+                <h6>Education</h6>
+                <h3>@Model.TotalEducations</h3>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h6>Messages This Week</h6>
+                <h4>@Model.MessagesThisWeek</h4>
+
+                <h6 class="mt-3">Messages This Month</h6>
+                <h4>@Model.MessagesThisMonth</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h6>Projects This Month</h6>
+                <h4>@Model.ProjectsThisMonth</h4>
+
+                <h6 class="mt-3">Featured Projects</h6>
+                <h4>@Model.FeaturedProjects</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h6>Resume</h6>
+                @if (Model.HasResume)
+                {
+                    <p>Uploaded: @Model.ResumeLastUpdated?.ToLocalTime().ToString("g")</p>
+                    <a asp-action="Resume" class="btn btn-outline-primary btn-sm">Manage Resume</a>
+                }
+                else
+                {
+                    <p class="text-muted">No resume uploaded</p>
+                    <a asp-action="Resume" class="btn btn-primary btn-sm">Upload Resume</a>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5>Recent Messages</h5>
+
+                @if (Model.RecentMessages != null && Model.RecentMessages.Any())
+                {
+                    <ul class="list-group list-group-flush">
+                        @foreach (var m in Model.RecentMessages)
+                        {
+                            <li class="list-group-item d-flex justify-content-between align-items-start">
+                                <div>
+                                    <strong>@m.Name</strong> — <small class="text-muted">@m.Subject</small>
+                                    <div class="text-muted small">@m.CreatedAt.ToLocalTime().ToString("g")</div>
+                                </div>
+                                <div>
+                                    @if (!m.IsRead)
+                                    {
+                                        <span class="badge bg-warning text-dark">Unread</span>
+                                    }
+                                </div>
+                            </li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <p class="text-muted">No recent messages.</p>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5>Recent Projects</h5>
+
+                @if (Model.RecentProjects != null && Model.RecentProjects.Any())
+                {
+                    <ul class="list-group list-group-flush">
+                        @foreach (var p in Model.RecentProjects)
+                        {
+                            <li class="list-group-item d-flex justify-content-between align-items-start">
+                                <div>
+                                    <strong>@p.Title</strong>
+                                    <div class="text-muted small">@p.CreatedAt.ToLocalTime().ToString("g")</div>
+                                </div>
+                                <div>
+                                    @if (p.IsFeatured)
+                                    {
+                                        <span class="badge bg-warning text-dark">Featured</span>
+                                    }
+                                </div>
+                            </li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <p class="text-muted">No recent projects.</p>
+                }
+            </div>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,202 @@
+﻿@model List<MohidPortfolio.Models.Project>
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Projects";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>Projects</h2>
+
+    <a asp-action="AddProject"
+       asp-controller="Admin"
+       class="btn btn-primary">
+        + Add Project
+    </a>
+
+</div>
+
+<table class="table table-bordered table-hover align-middle project-table">
+
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Order</th>
+            <th>Featured</th>
+            <th>Cover</th>
+            <th>Title</th>
+            <th>Category</th>
+            <th>GitHub</th>
+            <th>Live Demo</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @if (Model != null && Model.Count > 0)
+        {
+            foreach (var item in Model)
+            {
+                var coverImage =
+                    item.Images.FirstOrDefault(x => x.IsCoverImage);
+
+                <tr>
+
+                    <!-- ID -->
+
+                    <td>
+                        @item.Id
+                    </td>
+
+                    <!-- Display Order -->
+
+                    <td>
+                        <span class="badge bg-secondary">
+                            @item.DisplayOrder
+                        </span>
+                    </td>
+
+                    <!-- Featured -->
+
+                    <td>
+
+                        @if (item.IsFeatured)
+                        {
+                            <span class="badge bg-warning text-dark">
+                                ⭐ Featured
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-light text-dark border">
+                                Not Featured
+                            </span>
+                        }
+
+                    </td>
+
+                    <!-- Cover -->
+
+                    <td style="width:120px;">
+
+                        @if (coverImage != null)
+                        {
+                            <img src="@coverImage.ImagePath"
+                                 width="100"
+                                 height="70"
+                                 style="object-fit:cover;border-radius:8px;" />
+                        }
+                        else
+                        {
+                            <span class="text-muted">
+                                No Image
+                            </span>
+                        }
+
+                    </td>
+
+                    <!-- Title -->
+
+                    <td>
+                        @item.Title
+                    </td>
+
+                    <!-- Category -->
+
+                    <td>
+                        @item.Category
+                    </td>
+
+                    <!-- GitHub -->
+
+                    <td>
+
+                        @if (!string.IsNullOrWhiteSpace(item.GithubUrl))
+                        {
+                            <a href="@item.GithubUrl"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="btn btn-dark btn-sm">
+                                GitHub
+                            </a>
+                        }
+                        else
+                        {
+                            <span class="text-muted">
+                                —
+                            </span>
+                        }
+
+                    </td>
+
+                    <!-- Live Demo -->
+
+                    <td>
+
+                        @if (!string.IsNullOrWhiteSpace(item.LiveUrl))
+                        {
+                            <a href="@item.LiveUrl"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="btn btn-success btn-sm">
+                                Live Demo
+                            </a>
+                        }
+                        else
+                        {
+                            <span class="text-muted">
+                                —
+                            </span>
+                        }
+
+                    </td>
+
+                    <!-- Actions -->
+
+                    <td>
+
+                        <a asp-action="EditProject"
+                           asp-route-id="@item.Id"
+                           class="btn btn-warning btn-sm">
+                            Edit
+                        </a>
+
+                        <form asp-action="DeleteProject"
+                              asp-route-id="@item.Id"
+                              method="post"
+                              class="d-inline"
+                              onsubmit="return confirm('Delete this project?');">
+
+                            @Html.AntiForgeryToken()
+
+                            <button type="submit"
+                                    class="btn btn-danger btn-sm">
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+
+                <td colspan="9"
+                    class="text-center">
+
+                    No projects found.
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

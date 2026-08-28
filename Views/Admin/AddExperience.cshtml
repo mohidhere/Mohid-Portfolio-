@@ -1,0 +1,113 @@
+﻿@model MohidPortfolio.Models.Experience
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Add Experience";
+}
+
+<h2 class="mb-4">Add Experience</h2>
+
+<form asp-action="AddExperience"
+      asp-controller="Admin"
+      method="post">
+
+    <div asp-validation-summary="All"
+         class="text-danger mb-3"></div>
+
+    <div class="mb-3">
+        <label asp-for="CompanyName"
+               class="form-label">
+            Company Name
+        </label>
+
+        <input asp-for="CompanyName"
+               class="form-control"
+               placeholder="Your Company Name" />
+
+        <span asp-validation-for="CompanyName"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="JobTitle"
+               class="form-label">
+            Job Title
+        </label>
+
+        <input asp-for="JobTitle"
+               class="form-control"
+               placeholder="Your Job Title" />
+
+        <span asp-validation-for="JobTitle"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="StartDate"
+               class="form-label">
+            Start Date
+        </label>
+
+        <input asp-for="StartDate"
+               class="form-control"
+               placeholder="e.g. June 2025" />
+
+        <span asp-validation-for="StartDate"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="EndDate"
+               class="form-label">
+            End Date
+        </label>
+
+        <input asp-for="EndDate"
+               class="form-control"
+               placeholder="e.g. April 2026" />
+    </div>
+
+    <div class="form-check mb-3">
+
+        <input asp-for="IsCurrent"
+               class="form-check-input"
+               id="isCurrent" />
+
+        <label asp-for="IsCurrent"
+               class="form-check-label">
+            I currently work here
+        </label>
+
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Description"
+               class="form-label">
+            Description
+        </label>
+
+        <textarea asp-for="Description"
+                  class="form-control"
+                  rows="5"
+                  placeholder="Describe your responsibilities and achievements..."></textarea>
+
+        <span asp-validation-for="Description"
+              class="text-danger"></span>
+    </div>
+
+    <button type="submit"
+            class="btn btn-success">
+        Save Experience
+    </button>
+
+    <a asp-action="Experiences"
+       asp-controller="Admin"
+       class="btn btn-secondary">
+        Cancel
+    </a>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

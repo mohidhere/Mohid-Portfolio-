@@ -1,0 +1,68 @@
+﻿@{
+    ViewData["Title"] = "Resume / CV";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>Resume / CV</h2>
+
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h5 class="card-title">Resume Management</h5>
+
+        @if (ViewBag.CVFile == null)
+        {
+            <p class="text-muted">No resume uploaded yet.</p>
+
+            <form asp-action="UploadResume" method="post" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    <input type="file" name="cvFile" class="form-control" accept="application/pdf" required />
+                </div>
+
+                <button type="submit" class="btn btn-primary">Upload Resume</button>
+            </form>
+        }
+        else
+        {
+            <div class="mb-3">
+                <h6 class="mb-1">@ViewBag.CVFile</h6>
+                <div class="text-muted small">
+                    Uploaded: @((ViewBag.CVLastUpdated as DateTime?)?.ToLocalTime().ToString("g") ?? "Unknown")
+                    &nbsp;•&nbsp;
+                    Size: @(ViewBag.CVFileSize != null ? String.Format("{0:N0} bytes", (long)ViewBag.CVFileSize) : "Unknown")
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <a asp-action="PreviewResume" class="btn btn-info btn-sm me-2" target="_blank">👁 View Resume</a>
+
+                <a asp-action="DownloadResume" class="btn btn-secondary btn-sm me-2">⬇ Download</a>
+
+                <button class="btn btn-warning btn-sm me-2" type="button" onclick="document.getElementById('updateArea').classList.toggle('d-none')">🔄 Update Resume</button>
+
+                <form asp-action="DeleteResume" method="post" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this resume?');">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-danger btn-sm">🗑 Delete Resume</button>
+                </form>
+            </div>
+
+            <div id="updateArea" class="d-none mt-3">
+                <form asp-action="UploadResume" method="post" enctype="multipart/form-data">
+                    @Html.AntiForgeryToken()
+
+                    <div class="mb-3">
+                        <input type="file" name="cvFile" class="form-control" accept="application/pdf" required />
+                    </div>
+
+                    <button type="submit" class="btn btn-success btn-sm">Save New Resume</button>
+                    <button type="button" class="btn btn-secondary btn-sm ms-2" onclick="document.getElementById('updateArea').classList.add('d-none')">Cancel</button>
+                </form>
+            </div>
+        }
+    </div>
+</div>

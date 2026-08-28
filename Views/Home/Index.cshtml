@@ -1,0 +1,1006 @@
+﻿@model MohidPortfolio.Models.HomeViewModel
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section id="hero" class="hero section dark-background">
+
+    <img src="~/assets/img/mohid.JPG"
+         alt="Muhammad Mohid"
+         data-aos="zoom-out"
+         data-aos-duration="1200" />
+
+    <div class="container hero-content d-flex align-items-center">
+
+        <div class="hero-text"
+             data-aos="fade-up"
+             data-aos-duration="1000">
+
+            <h1 class="hero-title">
+                I am
+                <span class="hero-name">
+                    Muhammad Mohid
+                </span>
+            </h1>
+
+            <p class="hero-subtitle">
+
+                <span class="typed"
+                      data-typed-items="
+                    ASP.NET MVC Developer,
+                    Backend Developer,
+                    Flutter Developer,
+                    .NET Developer">
+                </span>
+
+            </p>
+
+            <div class="hero-cta mt-4">
+
+                <a href="#portfolio"
+                   class="btn btn-cta me-2">
+
+                    <i class="bi bi-code-slash me-2"></i>
+                    View My Work
+
+                </a>
+
+                <a href="#contact"
+                   class="btn btn-cta btn-outline">
+
+                    <i class="bi bi-envelope me-2"></i>
+                    Contact Me
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     ABOUT
+===================================================== -->
+
+<section id="about"
+         class="about section">
+
+    <div class="container section-title"
+         data-aos="fade-up">
+
+        <h2>
+            About
+        </h2>
+
+        <p>
+            A quick introduction to who I am and what I do.
+        </p>
+
+    </div>
+
+    <div class="container"
+         data-aos="fade-up"
+         data-aos-duration="900">
+
+        <div class="row gy-5 align-items-center">
+
+            <!-- PROFILE -->
+
+            <div class="col-lg-6">
+
+                <div class="row align-items-center gy-4">
+
+                    <div class="col-md-5"
+                         data-aos="zoom-in"
+                         data-aos-delay="100">
+
+                        <img src="~/assets/img/mohid.JPG"
+                             class="img-fluid rounded"
+                             alt="Muhammad Mohid" />
+
+                    </div>
+
+                    <div class="col-md-7"
+                         data-aos="fade-left"
+                         data-aos-delay="200">
+
+                        <div class="about-info">
+
+                            <p>
+                                <strong>Name:</strong>
+                                <span>Muhammad Mohid</span>
+                            </p>
+
+                            <p>
+                                <strong>Profile:</strong>
+                                <span>.NET / ASP.NET Core Developer</span>
+                            </p>
+
+                            <p>
+                                <strong>Email:</strong>
+                                <span>
+                                    muhammadmoheed0341@gmail.com
+                                </span>
+                            </p>
+
+                            <p>
+                                <strong>Phone:</strong>
+                                <span>
+                                    +92 319 7954883
+                                </span>
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SKILLS -->
+
+                <div class="skills-content"
+                     data-aos="fade-up"
+                     data-aos-delay="250">
+
+                    <h5>
+                        Technical Skills
+                    </h5>
+
+                    @if (Model.Skills != null && Model.Skills.Any())
+                    {
+                        <div class="skills-grid">
+
+                            @foreach (var skill in Model.Skills)
+                            {
+                                <div class="skill-card"
+                                     data-aos="fade-up">
+
+                                    <div class="skill">
+
+                                        <span class="skill-name">
+                                            @skill.Name
+                                        </span>
+
+                                        <span class="skill-val">
+                                            @skill.Percentage%
+                                        </span>
+
+                                    </div>
+
+                                    <div class="progress">
+
+                                        <div class="progress-bar"
+                                             role="progressbar"
+                                             aria-valuenow="@skill.Percentage"
+                                             aria-valuemin="0"
+                                             aria-valuemax="100"
+                                             style="width:@skill.Percentage%">
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            }
+
+                        </div>
+                    }
+                    else
+                    {
+                        <p>
+                            No skills available.
+                        </p>
+                    }
+
+                </div>
+
+            </div>
+
+
+            <!-- ABOUT TEXT -->
+
+            <div class="col-lg-6">
+
+                <div class="about-me"
+                     data-aos="fade-left"
+                     data-aos-delay="200">
+
+                    <h4>
+                        About Me
+                    </h4>
+
+                    <p>
+                        I'm Muhammad Mohid, an aspiring
+                        <strong>.NET Developer</strong>
+                        with hands-on experience in
+                        <strong>
+                            ASP.NET Core, .NET 8, ASP.NET MVC,
+                            C#, Entity Framework Core, SQL Server,
+                            MongoDB, Flutter, Firebase,
+                            Cloudinary, and PHP
+                        </strong>.
+                    </p>
+
+                    <p>
+                        I specialize in
+                        <strong>
+                            backend development,
+                            database design,
+                            CRUD applications,
+                            authentication and authorization,
+                            Entity Framework Core,
+                            SQL Server, MongoDB,
+                            and full-stack application development
+                        </strong>.
+                    </p>
+
+                    <p>
+                        I enjoy building secure, scalable,
+                        responsive, and user-friendly applications
+                        that solve real-world problems.
+                    </p>
+
+                    <p>
+                        My projects include a
+                        <strong>Student Management System</strong>
+                        built with ASP.NET MVC and MongoDB,
+                        a
+                        <strong>Mobile Banking Web Application</strong>
+                        using ASP.NET MVC and SQL Server,
+                        and
+                        <strong>Laptop Harbor</strong>,
+                        a Flutter-based E-Commerce Application
+                        integrated with Firebase, Firestore,
+                        and Cloudinary.
+                    </p>
+
+                    <p>
+                        I am also developing this
+                        <strong>
+                            personal portfolio website using
+                            ASP.NET Core, .NET 8,
+                            Entity Framework Core,
+                            and SQL Server
+                        </strong>.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     RESUME
+===================================================== -->
+
+<section id="resume"
+         class="resume section">
+
+    <div class="container section-title"
+         data-aos="fade-up">
+
+        <h2>
+            Resume
+        </h2>
+
+        <p>
+            My education, experience, and technical background.
+        </p>
+
+        @if (Model.HasResume)
+        {
+            <a asp-controller="Home"
+               asp-action="DownloadResume"
+               class="btn btn-cta mt-3">
+
+                <i class="bi bi-download me-2"></i>
+                Download CV
+
+            </a>
+        }
+
+    </div>
+
+
+    <div class="container">
+
+        <div class="row gy-5">
+
+            <!-- EXPERIENCE -->
+
+            <div class="col-lg-6"
+                 data-aos="fade-right">
+
+                <h3 class="resume-title">
+                    Experience
+                </h3>
+
+                @if (Model.Experiences != null &&
+                     Model.Experiences.Any())
+                {
+                    foreach (var experience in Model.Experiences)
+                    {
+                        <div class="resume-item">
+
+                            <h4>
+                                @experience.JobTitle
+                            </h4>
+
+                            <h5>
+
+                                @experience.StartDate -
+
+                                @(experience.IsCurrent
+                                    ? "Present"
+                                    : experience.EndDate)
+
+                            </h5>
+
+                            <p>
+                                <em>
+                                    @experience.CompanyName
+                                </em>
+                            </p>
+
+                            <p>
+                                @experience.Description
+                            </p>
+
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="resume-item">
+
+                        <p>
+                            No experience available.
+                        </p>
+
+                    </div>
+                }
+
+
+                <!-- EDUCATION -->
+
+                <h3 class="resume-title mt-5">
+                    Education
+                </h3>
+
+                @if (Model.Educations != null &&
+                     Model.Educations.Any())
+                {
+                    foreach (var education in Model.Educations)
+                    {
+                        <div class="resume-item">
+
+                            <h4>
+                                @education.Degree
+                            </h4>
+
+                            <h5>
+                                @education.Duration
+                            </h5>
+
+                            <p>
+                                <em>
+                                    @education.Institution
+                                </em>
+                            </p>
+
+                            @if (!string.IsNullOrWhiteSpace(
+                                education.Description))
+                            {
+                                <p>
+                                    @education.Description
+                                </p>
+                            }
+
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="resume-item">
+
+                        <p>
+                            No education available.
+                        </p>
+
+                    </div>
+                }
+
+            </div>
+
+
+            <!-- PROJECT EXPERIENCE -->
+
+            <div class="col-lg-6"
+                 data-aos="fade-left"
+                 data-aos-delay="200">
+
+                <h3 class="resume-title">
+                    Featured Projects
+                </h3>
+
+
+                <div class="resume-item">
+
+                    <h4>
+                        Student Management System
+                    </h4>
+
+                    <h5>
+                        ASP.NET MVC + MongoDB
+                    </h5>
+
+                    <ul>
+
+                        <li>
+                            Student Registration
+                        </li>
+
+                        <li>
+                            Email OTP Verification
+                        </li>
+
+                        <li>
+                            QR Code Profile
+                        </li>
+
+                        <li>
+                            MongoDB Database
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <div class="resume-item">
+
+                    <h4>
+                        Mobile Banking Web App
+                    </h4>
+
+                    <h5>
+                        ASP.NET MVC + SQL Server
+                    </h5>
+
+                    <ul>
+
+                        <li>
+                            User Authentication
+                        </li>
+
+                        <li>
+                            Fund Transfer
+                        </li>
+
+                        <li>
+                            Transaction History
+                        </li>
+
+                        <li>
+                            Responsive Dashboard
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <div class="resume-item">
+
+                    <h4>
+                        Laptop Harbor
+                    </h4>
+
+                    <h5>
+                        Flutter + Firebase
+                    </h5>
+
+                    <ul>
+
+                        <li>
+                            E-Commerce Mobile Application
+                        </li>
+
+                        <li>
+                            Firebase Authentication
+                        </li>
+
+                        <li>
+                            Cloud Firestore
+                        </li>
+
+                        <li>
+                            Cloudinary Integration
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     PROJECTS
+===================================================== -->
+
+<section id="portfolio"
+         class="portfolio section">
+
+    <div class="container section-title"
+         data-aos="fade-up">
+
+        <h2>
+            My Projects
+        </h2>
+
+        <p>
+            Some of the applications and projects I have developed.
+        </p>
+
+    </div>
+
+
+    <div class="container">
+
+        <div class="row gy-4">
+
+            @if (Model.Projects != null &&
+                 Model.Projects.Any())
+            {
+                foreach (var project in Model.Projects)
+                {
+                    var cover =
+                        project.Images?
+                        .FirstOrDefault(
+                            x => x.IsCoverImage
+                        );
+
+                    <div class="col-lg-4 col-md-6"
+                         data-aos="fade-up">
+
+                        <div class="portfolio-item">
+
+                            <img src="@(cover != null
+                                                            ? cover.ImagePath
+                                                            : "/images/no-image.png")"
+                                 class="img-fluid"
+                                 loading="lazy"
+                                 decoding="async"
+                                 alt="@project.Title" />
+
+                            <div class="portfolio-info">
+
+                                <div class="d-flex align-items-center gap-2 mb-2">
+
+                                    <h4 class="mb-0">
+                                        @project.Title
+                                    </h4>
+
+                                    @if (project.IsFeatured)
+                                    {
+                                        <span class="badge bg-warning text-dark">
+                                            ⭐ Featured
+                                        </span>
+                                    }
+
+                                </div>
+
+                                <p>
+                                    @project.Category
+                                </p>
+
+                                <div class="mt-3 d-flex flex-wrap gap-2">
+
+                                    @if (!string.IsNullOrWhiteSpace(
+                                        project.GithubUrl))
+                                    {
+                                        <a href="@project.GithubUrl"
+                                           target="_blank"
+                                           rel="noopener noreferrer"
+                                           class="btn btn-dark btn-sm">
+
+                                            <i class="bi bi-github me-1"></i>
+                                            GitHub
+
+                                        </a>
+                                    }
+
+                                    @if (!string.IsNullOrWhiteSpace(
+                                        project.LiveUrl))
+                                    {
+                                        <a href="@project.LiveUrl"
+                                           target="_blank"
+                                           rel="noopener noreferrer"
+                                           class="btn btn-success btn-sm">
+
+                                            <i class="bi bi-box-arrow-up-right me-1"></i>
+                                            Live Demo
+
+                                        </a>
+                                    }
+
+                                    <a asp-controller="Home"
+                                       asp-action="ProjectDetails"
+                                       asp-route-id="@project.Id"
+                                       class="btn btn-primary btn-sm">
+
+                                        <i class="bi bi-info-circle me-1"></i>
+                                        Details
+
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-12 text-center">
+
+                    <h5>
+                        No Projects Found.
+                    </h5>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CONTACT
+===================================================== -->
+
+<section id="contact"
+         class="contact section">
+
+    <div class="container section-title"
+         data-aos="fade-up">
+
+        <h2>
+            Contact Me
+        </h2>
+
+        <p>
+            Feel free to contact me for internships,
+            freelance work, or full-time opportunities.
+        </p>
+
+    </div>
+
+
+    <div class="container">
+
+        <!-- CONTACT INFORMATION -->
+
+        <div class="info-wrap"
+             data-aos="fade-up">
+
+            <div class="row gy-4">
+
+                <div class="col-lg-4">
+
+                    <div class="info-item d-flex align-items-center">
+
+                        <i class="bi bi-geo-alt"></i>
+
+                        <div>
+
+                            <h3>
+                                Location
+                            </h3>
+
+                            <p>
+                                Karachi, Pakistan
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-4">
+
+                    <div class="info-item d-flex align-items-center">
+
+                        <i class="bi bi-envelope"></i>
+
+                        <div>
+
+                            <h3>
+                                Email
+                            </h3>
+
+                            <p>
+                                muhammadmoheed0341@gmail.com
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-4">
+
+                    <div class="info-item d-flex align-items-center">
+
+                        <i class="bi bi-phone"></i>
+
+                        <div>
+
+                            <h3>
+                                Phone
+                            </h3>
+
+                            <p>
+                                +92 319 7954883
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CONTACT FORM -->
+
+        <div class="row mt-5">
+
+            <div class="col-lg-8 mx-auto"
+                 data-aos="fade-up"
+                 data-aos-delay="150">
+
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success"
+                         role="alert">
+
+                        <i class="bi bi-check-circle me-2"></i>
+
+                        @TempData["Success"]
+
+                    </div>
+                }
+
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger"
+                         role="alert">
+
+                        <i class="bi bi-exclamation-circle me-2"></i>
+
+                        @TempData["Error"]
+
+                    </div>
+                }
+
+
+                <form asp-action="Contact"
+                      asp-controller="Home"
+                      method="post">
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+
+                            <label asp-for="ContactMessage.Name"
+                                   class="visually-hidden">
+                                Your Name
+                            </label>
+
+                            <input asp-for="ContactMessage.Name"
+                                   class="form-control"
+                                   placeholder="Your Name" />
+
+                            <span asp-validation-for="ContactMessage.Name"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+
+                        <div class="col-md-6 mb-3">
+
+                            <label asp-for="ContactMessage.Email"
+                                   class="visually-hidden">
+                                Your Email
+                            </label>
+
+                            <input asp-for="ContactMessage.Email"
+                                   class="form-control"
+                                   placeholder="Your Email" />
+
+                            <span asp-validation-for="ContactMessage.Email"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+
+                        <div class="col-12 mb-3">
+
+                            <label asp-for="ContactMessage.Subject"
+                                   class="visually-hidden">
+                                Subject
+                            </label>
+
+                            <input asp-for="ContactMessage.Subject"
+                                   class="form-control"
+                                   placeholder="Subject" />
+
+                            <span asp-validation-for="ContactMessage.Subject"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+
+                        <div class="col-12 mb-3">
+
+                            <label asp-for="ContactMessage.Message"
+                                   class="visually-hidden">
+                                Message
+                            </label>
+
+                            <textarea asp-for="ContactMessage.Message"
+                                      rows="6"
+                                      class="form-control"
+                                      placeholder="Write your message..."></textarea>
+
+                            <span asp-validation-for="ContactMessage.Message"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+
+                        <div class="text-center">
+
+                            <button type="submit"
+                                    class="btn btn-primary px-4">
+
+                                <i class="bi bi-send me-2"></i>
+
+                                Send Message
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer id="footer"
+        class="footer">
+
+    <div class="container">
+
+        <div class="copyright text-center">
+
+            <p>
+
+                ©
+                <span>2026</span>
+
+                <strong class="px-1 sitename">
+                    Muhammad Mohid
+                </strong>
+
+                <span>
+                    All Rights Reserved.
+                </span>
+
+            </p>
+
+        </div>
+
+
+        <div class="social-links d-flex justify-content-center">
+
+            <a href="https://github.com/mohidhere"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="GitHub">
+
+                <i class="bi bi-github"></i>
+
+            </a>
+
+
+            <a href="https://www.linkedin.com/in/muhammad-mohid-khan/"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="LinkedIn">
+
+                <i class="bi bi-linkedin"></i>
+
+            </a>
+
+
+            <a href="mailto:muhammadmoheed0341@gmail.com"
+               aria-label="Email">
+
+                <i class="bi bi-envelope-fill"></i>
+
+            </a>
+
+        </div>
+
+
+        <div class="credits text-center mt-3">
+
+            Built with ❤️ using
+            <strong>ASP.NET Core MVC</strong>
+            & Bootstrap
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+}

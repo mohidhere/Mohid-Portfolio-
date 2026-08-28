@@ -1,0 +1,620 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1" />
+
+    <title>@ViewData["Title"] - Mohid Admin</title>
+
+
+    <!-- =====================================================
+         FAVICON
+    ====================================================== -->
+
+    <link rel="icon"
+          type="image/jpeg"
+          href="~/assets/img/favicon.jpg"
+          asp-append-version="true" />
+
+    <link rel="shortcut icon"
+          type="image/jpeg"
+          href="~/assets/img/favicon.jpg"
+          asp-append-version="true" />
+
+    <link rel="apple-touch-icon"
+          href="~/assets/img/favicon.jpg"
+          asp-append-version="true" />
+
+
+    <!-- =====================================================
+         BOOTSTRAP
+    ====================================================== -->
+
+    <link rel="stylesheet"
+          href="~/assets/vendor/bootstrap/css/bootstrap.min.css"
+          asp-append-version="true" />
+
+
+    <!-- =====================================================
+         ADMIN CSS
+    ====================================================== -->
+
+    <link rel="stylesheet"
+          href="~/css/admin.css"
+          asp-append-version="true" />
+
+</head>
+
+
+<body>
+
+    @{
+        var currentAction =
+            ViewContext.RouteData.Values["action"]?.ToString();
+    }
+
+
+    <!-- =====================================================
+         SPLASH / PRELOADER
+    ====================================================== -->
+
+    <div id="splash-admin"
+         aria-hidden="false">
+
+        <div class="splash-inner"
+             role="status"
+             aria-label="Loading Admin">
+
+            <div class="splash-logo">
+                Mohid Admin
+            </div>
+
+            <div class="splash-sub">
+                Admin Panel
+            </div>
+
+            <div class="splash-progress"
+                 aria-hidden="true">
+
+                <span class="splash-bar"></span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="admin-sidebar"
+           id="adminSidebar">
+
+
+        <!-- BRAND -->
+
+        <a class="admin-brand"
+           asp-controller="Admin"
+           asp-action="Dashboard">
+
+            Mohid Admin
+
+        </a>
+
+
+        <!-- MENU -->
+
+        <ul class="admin-menu">
+
+
+            <!-- Dashboard -->
+
+            <li>
+
+                <a asp-controller="Admin"
+                   asp-action="Dashboard"
+                   class="@(currentAction == "Dashboard" ? "active" : "")">
+
+                    <span>📊</span>
+
+                    <span>
+                        Dashboard
+                    </span>
+
+                </a>
+
+            </li>
+
+
+            <!-- Projects -->
+
+            <li>
+
+                <a asp-controller="Admin"
+                   asp-action="Projects"
+                   class="@(currentAction == "Projects" ? "active" : "")">
+
+                    <span>📁</span>
+
+                    <span>
+                        Projects
+                    </span>
+
+                </a>
+
+            </li>
+
+
+            <!-- Skills -->
+
+            <li>
+
+                <a asp-controller="Admin"
+                   asp-action="Skills"
+                   class="@(currentAction == "Skills" ? "active" : "")">
+
+                    <span>🛠️</span>
+
+                    <span>
+                        Skills
+                    </span>
+
+                </a>
+
+            </li>
+
+
+            <!-- Experience -->
+
+            <li>
+
+                <a asp-controller="Admin"
+                   asp-action="Experiences"
+                   class="@(currentAction == "Experiences" ? "active" : "")">
+
+                    <span>💼</span>
+
+                    <span>
+                        Experience
+                    </span>
+
+                </a>
+
+            </li>
+
+
+            <!-- Education -->
+
+            <li>
+
+                <a asp-controller="Admin"
+                   asp-action="Educations"
+                   class="@(currentAction == "Educations" ? "active" : "")">
+
+                    <span>🎓</span>
+
+                    <span>
+                        Education
+                    </span>
+
+                </a>
+
+            </li>
+
+
+            <!-- Messages -->
+
+            <li>
+
+                <a asp-controller="Admin"
+                   asp-action="Messages"
+                   class="@(currentAction == "Messages" ? "active" : "")">
+
+                    <span>✉️</span>
+
+                    <span>
+                        Messages
+                    </span>
+
+                </a>
+
+            </li>
+
+
+            <!-- Resume / CV -->
+
+            <li>
+
+                <a asp-controller="Admin"
+                   asp-action="Resume"
+                   class="@(currentAction == "Resume" ? "active" : "")">
+
+                    <span>📄</span>
+
+                    <span>
+                        Resume / CV
+                    </span>
+
+                </a>
+
+            </li>
+
+
+        </ul>
+
+
+        <!-- =================================================
+             LOGOUT
+        ================================================== -->
+
+        <div class="logout-btn">
+
+            <form asp-controller="Admin"
+                  asp-action="Logout"
+                  method="post">
+
+                <button type="submit"
+                        class="btn btn-danger w-100">
+
+                    🚪 Logout
+
+                </button>
+
+            </form>
+
+        </div>
+
+
+    </aside>
+
+
+    <!-- =====================================================
+         MOBILE OVERLAY
+    ====================================================== -->
+
+    <div class="sidebar-overlay"
+         id="sidebarOverlay">
+    </div>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="admin-main">
+
+
+        <!-- =================================================
+             TOP BAR
+        ================================================== -->
+
+        <header class="admin-topbar">
+
+            <div class="d-flex align-items-center gap-3">
+
+                <button type="button"
+                        class="sidebar-toggle"
+                        id="sidebarToggle"
+                        aria-label="Open Menu">
+
+                    ☰
+
+                </button>
+
+                <h5>
+                    @ViewData["Title"]
+                </h5>
+
+            </div>
+
+
+            <span class="text-muted">
+                Mohid Admin Panel
+            </span>
+
+        </header>
+
+
+        <!-- =================================================
+             CONTENT
+        ================================================== -->
+
+        <div class="admin-content">
+
+
+            <!-- SUCCESS ALERT -->
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show"
+                     role="alert">
+
+                    @TempData["Success"]
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert"
+                            aria-label="Close">
+                    </button>
+
+                </div>
+            }
+
+
+            <!-- ERROR ALERT -->
+
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show"
+                     role="alert">
+
+                    @TempData["Error"]
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert"
+                            aria-label="Close">
+                    </button>
+
+                </div>
+            }
+
+
+            <!-- PAGE CONTENT -->
+
+            @RenderBody()
+
+
+        </div>
+
+    </main>
+
+
+    <!-- =====================================================
+         jQUERY
+    ====================================================== -->
+
+    <script src="~/lib/jquery/dist/jquery.min.js"
+            defer></script>
+
+
+    <!-- =====================================================
+         BOOTSTRAP JAVASCRIPT
+    ====================================================== -->
+
+    <script src="~/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"
+            asp-append-version="true"
+            defer></script>
+
+
+    <!-- =====================================================
+         ADMIN JAVASCRIPT
+    ====================================================== -->
+
+    <script src="~/js/admin.js"
+            asp-append-version="true"
+            defer></script>
+
+
+    <!-- =====================================================
+         ADMIN SPLASH SCRIPT
+    ====================================================== -->
+
+    <script>
+
+        (function () {
+
+            try {
+
+                var splash =
+                    document.getElementById(
+                        'splash-admin'
+                    );
+
+                if (!splash) {
+                    return;
+                }
+
+
+                var bar =
+                    splash.querySelector(
+                        '.splash-bar'
+                    );
+
+
+                var reduce =
+                    window.matchMedia(
+                        '(prefers-reduced-motion: reduce)'
+                    ).matches;
+
+
+                /* ==========================================
+                   INITIAL PROGRESS
+                ========================================== */
+
+                if (bar && !reduce) {
+
+                    setTimeout(function () {
+
+                        try {
+
+                            bar.style.width =
+                                '70%';
+
+                        } catch (e) { }
+
+                    }, 60);
+
+                }
+
+
+                var finished = false;
+
+
+                /* ==========================================
+                   HIDE SPLASH
+                ========================================== */
+
+                function hide() {
+
+                    try {
+
+                        splash.style.transition =
+                            'opacity 360ms ease, visibility 360ms ease';
+
+                        splash.style.opacity =
+                            '0';
+
+                        splash.style.visibility =
+                            'hidden';
+
+                        splash.style.pointerEvents =
+                            'none';
+
+                        splash.setAttribute(
+                            'aria-hidden',
+                            'true'
+                        );
+
+
+                        try {
+
+                            document.body.style.overflow =
+                                '';
+
+                        } catch (e) { }
+
+
+                        setTimeout(function () {
+
+                            try {
+
+                                splash.style.display =
+                                    'none';
+
+                            } catch (e) { }
+
+
+                            try {
+
+                                if (
+                                    splash &&
+                                    splash.parentNode
+                                ) {
+
+                                    splash.parentNode.removeChild(
+                                        splash
+                                    );
+
+                                }
+
+                            } catch (e) { }
+
+
+                        }, 420);
+
+
+                    } catch (e) { }
+
+                }
+
+
+                /* ==========================================
+                   FINISH
+                ========================================== */
+
+                function finish() {
+
+                    if (finished) {
+                        return;
+                    }
+
+                    finished = true;
+
+
+                    if (bar && !reduce) {
+
+                        try {
+
+                            bar.style.width =
+                                '100%';
+
+                        } catch (e) { }
+
+                    }
+
+
+                    setTimeout(
+                        hide,
+                        200
+                    );
+
+                }
+
+
+                /* ==========================================
+                   TIMINGS
+                ========================================== */
+
+                var normalDelay =
+                    800;
+
+                var hardFailDelay =
+                    1500;
+
+
+                setTimeout(
+                    function () {
+
+                        finish();
+
+                    },
+                    normalDelay
+                );
+
+
+                setTimeout(
+                    function () {
+
+                        if (!finished) {
+
+                            finish();
+
+                            hide();
+
+                        }
+
+                    },
+                    hardFailDelay
+                );
+
+
+            } catch (e) {
+
+                console.error(e);
+
+            }
+
+        })();
+
+    </script>
+
+
+    <!-- =====================================================
+         RAZOR PAGE SCRIPTS
+    ====================================================== -->
+
+    @await RenderSectionAsync(
+        "Scripts",
+        required: false
+    )
+
+
+</body>
+
+</html>

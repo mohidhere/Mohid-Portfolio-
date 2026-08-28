@@ -1,0 +1,119 @@
+﻿@model List<MohidPortfolio.Models.Experience>
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Experiences";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>Experiences</h2>
+
+    <a asp-action="AddExperience"
+       asp-controller="Admin"
+       class="btn btn-primary">
+        + Add Experience
+    </a>
+
+</div>
+
+
+
+<div class="table-responsive">
+
+    <table class="table table-bordered table-hover align-middle">
+
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Company</th>
+                <th>Job Title</th>
+                <th>Duration</th>
+                <th>Current</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @if (Model != null && Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+
+                        <td>@item.Id</td>
+
+                        <td>
+                            <strong>@item.CompanyName</strong>
+                        </td>
+
+                        <td>@item.JobTitle</td>
+
+                        <td>
+                            @item.StartDate
+                            -
+                            @(item.IsCurrent ? "Present" : item.EndDate)
+                        </td>
+
+                        <td>
+                            @if (item.IsCurrent)
+                            {
+                                <span class="badge bg-success">
+                                    Current
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">
+                                    Completed
+                                </span>
+                            }
+                        </td>
+
+                        <td>
+                            @item.Description
+                        </td>
+                        <td>
+                            <a asp-action="EditExperience"
+                               asp-controller="Admin"
+                               asp-route-id="@item.Id"
+                               class="btn btn-warning btn-sm">
+                                Edit
+                            </a>
+
+                            <form asp-action="DeleteExperience"
+                                  asp-route-id="@item.Id"
+                                  method="post"
+                                  class="d-inline"
+                                  onsubmit="return confirm('Delete this experience?');">
+
+                                @Html.AntiForgeryToken()
+
+                                <button type="submit"
+                                        class="btn btn-danger btn-sm">
+                                    Delete
+                                </button>
+
+                            </form>
+                        </td>
+
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="7"
+                        class="text-center">
+                        No experiences found.
+                    </td>
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>

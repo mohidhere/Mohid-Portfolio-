@@ -1,0 +1,100 @@
+﻿@model List<MohidPortfolio.Models.Education>
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Education";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>Education</h2>
+
+    <a asp-action="AddEducation"
+       asp-controller="Admin"
+       class="btn btn-primary">
+        + Add Education
+    </a>
+
+</div>
+
+
+
+<div class="table-responsive">
+
+    <table class="table table-bordered table-hover align-middle">
+
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Degree</th>
+                <th>Institution</th>
+                <th>Duration</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @if (Model != null && Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+
+                        <td>@item.Id</td>
+
+                        <td>
+                            <strong>@item.Degree</strong>
+                        </td>
+
+                        <td>@item.Institution</td>
+
+                        <td>@item.Duration</td>
+
+                        <td>@item.Description</td>
+
+                        <td>
+
+                            <a asp-action="EditEducation"
+                               asp-controller="Admin"
+                               asp-route-id="@item.Id"
+                               class="btn btn-warning btn-sm">
+                                Edit
+                            </a>
+
+                            <form asp-action="DeleteEducation"
+                                  asp-route-id="@item.Id"
+                                  method="post"
+                                  class="d-inline"
+                                  onsubmit="return confirm('Delete this education?');">
+
+                                @Html.AntiForgeryToken()
+
+                                <button type="submit"
+                                        class="btn btn-danger btn-sm">
+                                    Delete
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="6"
+                        class="text-center">
+                        No education found.
+                    </td>
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>

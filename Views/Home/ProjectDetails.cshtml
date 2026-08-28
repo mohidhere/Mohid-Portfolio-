@@ -1,0 +1,117 @@
+﻿@model MohidPortfolio.Models.Project
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<section class="container py-5">
+
+    <div class="row">
+
+        <div class="col-lg-7">
+
+            @if (Model.Images != null && Model.Images.Any())
+            {
+                <div id="projectCarousel" class="carousel slide" data-bs-ride="carousel">
+
+                    <div class="carousel-inner">
+
+                        @{
+                            bool first = true;
+                            int imageIndex = 1;
+                        }
+
+                        @foreach (var image in Model.Images.OrderByDescending(x => x.IsCoverImage))
+                        {
+                            <div class="carousel-item @(first ? "active" : "")">
+
+                                <img src="@image.ImagePath"
+                                     class="d-block w-100 rounded"
+                                     style="height:500px;object-fit:cover;"
+                                     alt="@Model.Title — image @imageIndex" />
+
+                            </div>
+
+                            first = false;
+                            imageIndex++;
+                        }
+
+                    </div>
+
+                    <button class="carousel-control-prev"
+                            type="button"
+                            data-bs-target="#projectCarousel"
+                            data-bs-slide="prev">
+
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+
+                    </button>
+
+                    <button class="carousel-control-next"
+                            type="button"
+                            data-bs-target="#projectCarousel"
+                            data-bs-slide="next">
+
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+
+                    </button>
+
+                </div>
+            }
+
+        </div>
+
+        <div class="col-lg-5">
+
+            <h2>@Model.Title</h2>
+
+            <hr />
+
+            <h5>Category</h5>
+
+            <p>@Model.Category</p>
+
+            <h5>Description</h5>
+
+            <p>@Model.Description</p>
+
+            <div class="mt-4">
+
+                @if (!string.IsNullOrWhiteSpace(Model.GithubUrl))
+                {
+                    <a href="@Model.GithubUrl"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn btn-dark">
+                        GitHub
+                    </a>
+                }
+
+                @if (!string.IsNullOrWhiteSpace(Model.LiveUrl))
+                {
+                    <a href="@Model.LiveUrl"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn btn-success ms-2">
+                        Live Demo
+                    </a>
+                }
+
+            </div>
+
+            <div class="mt-4">
+
+                <a asp-action="Index"
+                   class="btn btn-outline-primary">
+                    ← Back to Portfolio
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

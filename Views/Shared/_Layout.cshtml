@@ -1,0 +1,537 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - Mohid Portfolio</title>
+
+    <meta name="description"
+          content="Muhammad Mohid Khan - Software Developer Portfolio" />
+
+    <meta name="keywords"
+          content="Muhammad Mohid Khan, ASP.NET MVC, C#, SQL Server, Flutter, Backend Developer" />
+
+    <meta name="author"
+          content="Muhammad Mohid Khan" />
+
+    <meta name="theme-color"
+          content="#080d18" />
+
+    <!-- =====================================================
+         OPEN GRAPH / SOCIAL SHARING
+         (og:url and og:image are built from the actual
+         incoming request at render time — not hard-coded —
+         so they stay correct wherever this is deployed.)
+    ====================================================== -->
+
+    <meta property="og:type"
+          content="website" />
+
+    <meta property="og:title"
+          content="@ViewData["Title"] - Mohid Portfolio" />
+
+    <meta property="og:description"
+          content="Muhammad Mohid Khan - Software Developer Portfolio" />
+
+    <meta property="og:url"
+          content="@(Context.Request.Scheme)://@(Context.Request.Host)@(Context.Request.Path)" />
+
+    <meta property="og:image"
+          content="@(Context.Request.Scheme)://@(Context.Request.Host)@(Url.Content("~/assets/img/mohid.JPG"))" />
+
+    <meta name="twitter:card"
+          content="summary_large_image" />
+
+  <!-- =====================================================
+     FAVICON
+====================================================== -->
+
+<link rel="icon"
+      type="image/jpeg"
+      href="~/assets/img/favicon.jpg"
+      asp-append-version="true" />
+
+<link rel="shortcut icon"
+      type="image/jpeg"
+      href="~/assets/img/favicon.jpg"
+      asp-append-version="true" />
+
+<link rel="apple-touch-icon"
+      href="~/assets/img/favicon.jpg"
+      asp-append-version="true" />
+    <!-- =====================================================
+         GOOGLE FONTS
+    ====================================================== -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin />
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin />
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&family=Poppins:wght@100;200;300;400;500;600;700;800;900&family=Raleway:wght@100;200;300;400;500;600;700;800;900&display=swap"
+          rel="stylesheet" />
+
+
+    <!-- =====================================================
+         BOOTSTRAP
+    ====================================================== -->
+
+    <link rel="stylesheet"
+          href="~/assets/vendor/bootstrap/css/bootstrap.min.css"
+          asp-append-version="true" />
+
+
+    <!-- =====================================================
+         BOOTSTRAP ICONS
+    ====================================================== -->
+
+    <link rel="stylesheet"
+          href="~/assets/vendor/bootstrap-icons/bootstrap-icons.css"
+          asp-append-version="true" />
+
+
+    <!-- =====================================================
+         AOS
+    ====================================================== -->
+
+    <link rel="stylesheet"
+          href="~/assets/vendor/aos/aos.css"
+          asp-append-version="true" />
+
+
+    <!-- =====================================================
+         GLIGHTBOX
+    ====================================================== -->
+
+    <link rel="stylesheet"
+          href="~/assets/vendor/glightbox/css/glightbox.min.css"
+          asp-append-version="true" />
+
+
+    <!-- =====================================================
+         SWIPER
+    ====================================================== -->
+
+    <link rel="stylesheet"
+          href="~/assets/vendor/swiper/swiper-bundle.min.css"
+          asp-append-version="true" />
+
+
+    <!-- =====================================================
+         MAIN CSS
+    ====================================================== -->
+
+    <link rel="stylesheet"
+          href="~/assets/css/main.css"
+          asp-append-version="true" />
+
+</head>
+
+
+<body class="index-page">
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <header id="header"
+            class="header fixed-top">
+
+        <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+
+
+            <!-- =================================================
+                 BRAND + THEME TOGGLE
+            ================================================== -->
+
+            <div class="brand-wrap">
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="logo"
+                   aria-label="Mohid Portfolio Home">
+
+                    <h1 class="sitename">
+                        Mohid.
+                    </h1>
+
+                </a>
+
+
+                <!-- =================================================
+                     THEME TOGGLE
+                ================================================== -->
+
+                <button id="theme-toggle"
+                        class="theme-toggle"
+                        type="button"
+                        aria-label="Switch to dark mode"
+                        title="Switch to dark mode"
+                        aria-pressed="false">
+
+                    <span class="theme-toggle-track">
+
+                        <span class="theme-toggle-thumb">
+
+                            <i class="bi bi-moon-fill"
+                               aria-hidden="true"></i>
+
+                        </span>
+
+                    </span>
+
+                </button>
+
+            </div>
+
+
+            <!-- =================================================
+                 NAVIGATION
+            ================================================== -->
+
+            <nav id="navmenu"
+                 class="navmenu"
+                 aria-label="Main navigation">
+
+                <ul>
+
+                    <li>
+                        <a href="#hero"
+                           class="active">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#about">
+                            About
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#resume">
+                            Resume
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#portfolio">
+                            Portfolio
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#contact">
+                            Contact
+                        </a>
+                    </li>
+
+                </ul>
+
+
+                <!-- =================================================
+                     MOBILE MENU TOGGLE
+                ================================================== -->
+
+                <button type="button"
+                        class="mobile-nav-toggle"
+                        aria-label="Open navigation menu"
+                        aria-expanded="false"
+                        aria-controls="navmenu">
+
+                    <i class="bi bi-list"
+                       aria-hidden="true"></i>
+
+                </button>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main id="main"
+          class="main">
+
+        @RenderBody()
+
+    </main>
+
+
+    <!-- =====================================================
+         SCROLL TO TOP
+    ====================================================== -->
+
+    <a href="#"
+       id="scroll-top"
+       class="scroll-top"
+       aria-label="Scroll to top"
+       title="Scroll to top">
+
+        <i class="bi bi-arrow-up-short"
+           aria-hidden="true"></i>
+
+    </a>
+
+
+    <!-- =====================================================
+         PREMIUM SPLASH SCREEN
+    ====================================================== -->
+
+    <div id="splash"
+         aria-hidden="false">
+
+        <div class="splash-inner"
+             role="status"
+             aria-label="Loading Mohid portfolio">
+
+            <div class="splash-logo">
+                Mohid<span>.</span>
+            </div>
+
+            <div class="splash-sub">
+                SOFTWARE DEVELOPER
+            </div>
+
+            <div class="splash-progress"
+                 aria-hidden="true">
+
+                <span class="splash-bar"></span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         SPLASH SCRIPT
+    ====================================================== -->
+
+    <script>
+
+        (function () {
+
+            "use strict";
+
+            const splash =
+                document.getElementById("splash");
+
+            if (!splash) {
+                return;
+            }
+
+            const bar =
+                splash.querySelector(".splash-bar");
+
+            const reduceMotion =
+                window.matchMedia &&
+                window.matchMedia(
+                    "(prefers-reduced-motion: reduce)"
+                ).matches;
+
+            let finished = false;
+
+
+            /* =================================================
+               INITIAL PROGRESS
+            ================================================== */
+
+            if (bar && !reduceMotion) {
+
+                requestAnimationFrame(function () {
+
+                    bar.style.width = "35%";
+
+                });
+
+                window.setTimeout(function () {
+
+                    if (!finished) {
+                        bar.style.width = "70%";
+                    }
+
+                }, 250);
+
+            }
+
+
+            /* =================================================
+               HIDE SPLASH
+            ================================================== */
+
+            function hideSplash() {
+
+                splash.classList.add("splash-hidden");
+
+                splash.setAttribute(
+                    "aria-hidden",
+                    "true"
+                );
+
+                window.setTimeout(function () {
+
+                    if (splash && splash.parentNode) {
+
+                        splash.parentNode.removeChild(
+                            splash
+                        );
+
+                    }
+
+                }, 500);
+
+            }
+
+
+            /* =================================================
+               FINISH SPLASH
+            ================================================== */
+
+            function finishSplash() {
+
+                if (finished) {
+                    return;
+                }
+
+                finished = true;
+
+                if (bar) {
+
+                    if (reduceMotion) {
+
+                        bar.style.width = "100%";
+
+                    } else {
+
+                        bar.style.width = "100%";
+
+                    }
+
+                }
+
+                window.setTimeout(
+                    hideSplash,
+                    reduceMotion ? 50 : 300
+                );
+
+            }
+
+
+            /* =================================================
+               NORMAL LOAD
+            ================================================== */
+
+            if (document.readyState === "complete") {
+
+                window.setTimeout(
+                    finishSplash,
+                    500
+                );
+
+            } else {
+
+                window.addEventListener(
+                    "load",
+                    function () {
+
+                        window.setTimeout(
+                            finishSplash,
+                            500
+                        );
+
+                    },
+                    {
+                        once: true
+                    }
+                );
+
+            }
+
+
+            /* =================================================
+               SAFETY FALLBACK
+            ================================================== */
+
+            window.setTimeout(
+                finishSplash,
+                1800
+            );
+
+        })();
+
+    </script>
+
+
+    <!-- =====================================================
+         VENDOR JAVASCRIPT
+    ====================================================== -->
+
+    <script src="~/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"
+            asp-append-version="true"></script>
+
+    <script src="~/assets/vendor/php-email-form/validate.js"
+            asp-append-version="true"></script>
+
+    <script src="~/assets/vendor/aos/aos.js"
+            asp-append-version="true"></script>
+
+    <script src="~/assets/vendor/typed.js/typed.umd.js"
+            asp-append-version="true"></script>
+
+    <script src="~/assets/vendor/purecounter/purecounter_vanilla.js"
+            asp-append-version="true"></script>
+
+    <script src="~/assets/vendor/waypoints/noframework.waypoints.js"
+            asp-append-version="true"></script>
+
+    <script src="~/assets/vendor/glightbox/js/glightbox.min.js"
+            asp-append-version="true"></script>
+
+    <script src="~/assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"
+            asp-append-version="true"></script>
+
+    <script src="~/assets/vendor/isotope-layout/isotope.pkgd.min.js"
+            asp-append-version="true"></script>
+
+    <script src="~/assets/vendor/swiper/swiper-bundle.min.js"
+            asp-append-version="true"></script>
+
+
+    <!-- =====================================================
+         MAIN JAVASCRIPT
+    ====================================================== -->
+
+    <script src="~/assets/js/main.js"
+            asp-append-version="true"></script>
+
+
+    <!-- =====================================================
+         RAZOR PAGE SCRIPTS
+    ====================================================== -->
+
+    @await RenderSectionAsync(
+        "Scripts",
+        required: false
+    )
+
+</body>
+
+</html>

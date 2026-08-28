@@ -1,0 +1,81 @@
+﻿@model MohidPortfolio.Models.Education
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Add Education";
+}
+
+<h2 class="mb-4">Add Education</h2>
+
+<form asp-action="AddEducation"
+      asp-controller="Admin"
+      method="post">
+
+    <div asp-validation-summary="All"
+         class="text-danger mb-3"></div>
+
+    <div class="mb-3">
+        <label asp-for="Degree" class="form-label">
+            Degree / Qualification
+        </label>
+
+        <input asp-for="Degree"
+               class="form-control" />
+
+        <span asp-validation-for="Degree"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Institution" class="form-label">
+            Institution
+        </label>
+
+        <input asp-for="Institution"
+               class="form-control" />
+
+        <span asp-validation-for="Institution"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Duration" class="form-label">
+            Duration
+        </label>
+
+        <input asp-for="Duration"
+               class="form-control" />
+
+        <span asp-validation-for="Duration"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label">
+            Description
+        </label>
+
+        <textarea asp-for="Description"
+                  class="form-control"
+                  rows="5"></textarea>
+
+        <span asp-validation-for="Description"
+              class="text-danger"></span>
+    </div>
+
+    <button type="submit"
+            class="btn btn-success">
+        Save Education
+    </button>
+
+    <a asp-action="Educations"
+       asp-controller="Admin"
+       class="btn btn-secondary">
+        Cancel
+    </a>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
